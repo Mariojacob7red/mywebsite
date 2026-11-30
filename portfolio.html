@@ -407,6 +407,152 @@
 					transform: translateY(-3px);
 				}
 
+		.shelf
+		{
+			display: grid;
+			grid-template-columns: 1fr;
+			gap: 16px;
+		}
+
+		.cart-card
+		{
+			background: var(--cream-dim);
+			border-radius: var(--radius-lg);
+			overflow: hidden;
+			box-shadow: var(--card-shadow);
+			transition: transform 0.15s ease;
+		}
+			
+			.cart-card:hover
+			{
+				transform: translateY(-4px) rotate(-0.4deg);
+			}
+
+			.cart-card img
+			{
+				width: 100%;
+				height: 230px;
+				object-fit: cover;
+				display: block;
+				transition: height 0.7s ease;
+			}
+
+			.cart-card .cart-label
+			{
+				padding: 14px 16px;
+			}
+
+				.cart-card .cart-label h3
+				{
+					margin: 0px 0px 4px;
+					font-size: 1.1rem;
+				}
+
+				.cart-card .cart-label p
+				{
+					margin: 0px;
+					font-size: 0.86rem;
+					opacity: 0.75;
+					line-height: 1.4;
+				}
+
+		/* #region Carousel */
+		.carousel
+		{
+			position: relative;
+			overflow: hidden;
+			box-shadow: var(--card-shadow);
+			outline: none;
+		}
+
+			.carousel:focus-visible
+			{
+				outline: 3px solid var(--gold);
+				outline-offset: 3px;
+			}
+
+		.carousel-track
+		{
+			display: flex;
+			transition: transform 0.4s ease;
+		}
+
+			.carousel-track > *
+			{
+				flex: 0 0 100%;
+				min-width: 0px;
+			}
+
+			.carousel-track img
+			{
+				width: 100%;
+				display: block;
+			}
+
+		.carousel-btn
+		{
+			position: absolute;
+			top: 50%;
+			transform: translateY(-50%);
+			border: none;
+			background: var(--cream-dim);
+			color: var(--cream__toggle);
+			width: 38px;
+			height: 38px;
+			border-radius: 50%;
+			cursor: pointer;
+			font-size: 1.1rem;
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			box-shadow: var(--card-shadow);
+		}
+
+			.carousel-btn.prev
+			{
+				left: 10px;
+			}
+
+			.carousel-btn.next
+			{
+				right: 10px;
+			}
+
+			.carousel-btn:focus-visible
+			{
+				outline: 3px solid var(--gold);
+			}
+
+		.carousel-dots
+		{
+			position: absolute;
+			bottom: 12px;
+			left: 50%;
+			transform: translateX(-50%);
+			display: flex;
+			gap: 7px;
+		}
+
+		.carousel-dot
+		{
+			width: 7px;
+			height: 7px;
+			border-radius: 50%;
+			border: none;
+			background: rgba(255, 255, 255, 0.5);
+			cursor: pointer;
+			padding: 0px;
+		}
+
+			.carousel-dot.is-active
+			{
+				background: var(--white, #FFFFFF);
+				width: 18px;
+				border-radius: 999px;
+				transition: width 0.2s ease;
+			}
+		/* #endregion Carousel */
+
 		footer
 		{
 			text-align: center;
@@ -596,6 +742,24 @@
 					width: calc(50% - 7px);
 					height: 140px;
 				}
+
+			.shelf
+			{
+				grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+				gap: 20px;
+			}
+
+			.cart-card .cart-label h3
+			{
+				font-size: 1.2rem;
+			}
+
+			.carousel-btn
+			{
+				width: 40px;
+				height: 40px;
+				font-size: 1.2rem;
+			}
 
 			footer
 			{
@@ -835,6 +999,48 @@
 					height: fit-content;
 				}
 
+			.shelf
+			{
+				gap: 22px;
+			}
+
+			.cart-card .cart-label
+			{
+				padding: 16px 18px;
+			}
+
+				.cart-card .cart-label h3
+				{
+					font-size: 1.35rem;
+				}
+
+				.cart-card .cart-label p
+				{
+					font-size: 0.95rem;
+				}
+
+			.cart-card.one:hover img, .cart-card.two:hover img, .cart-card.three:hover img, .cart-card.four:hover img, .cart-card.five:hover img, .cart-card.six:hover img, .cart-card.seven:hover img
+			{
+				height: 418px;
+			}
+
+			.carousel-dots
+			{
+				bottom: 14px;
+				gap: 8px;
+			}
+
+			.carousel-dot
+			{
+				width: 8px;
+				height: 8px;
+			}
+
+				.carousel-dot.is-active
+				{
+					width: 20px;
+				}
+
 			footer
 			{
 				padding: 26px 6% 40px;
@@ -939,12 +1145,158 @@
 
 	<section>
 		<div class="project-card">
-			<span class="tag">CLASS PROJECT</span>
-			<h2>Digital &amp; Social Media Advertising — Final</h2>
-			<p>My final project for my Advertising class: <span style="font-weight: bold;">Building a website for a fake or real business we chose.</span></p>
-			<a class="link" href="/advertising_website_final/index.html">View the site <i class="fa-solid fa-arrow-right fa-wag"></i></a>
-			&nbsp;·&nbsp;
-			<a class="link" href="https://jacobfuller7.blogspot.com/">Read my class blog <i class="fa-solid fa-arrow-right fa-wag"></i></a>
+			<span class="tag">BOXART DESIGN</span>
+			<h2>Custom Boxart Designs</h2>
+			<p>This is something I've started working on not too long ago where I've been taking Nintendo Switch boxart designs made by Nintendo and adding a bit of my own flair to them to give them the treatment those games deserved.</p>
+			<div class="shelf">
+				<div class="cart-card one">
+					<div class="carousel" data-carousel>
+						<div class="carousel-track" data-carousel-track>
+							<div>
+								<a href="/images/boxart/luigismansiondarkmoon.jpg" target="_blank">
+									<img src="/images/boxart/luigismansiondarkmoon.jpg" alt="Luigi's Mansion 2 HD Custom Boxart" />
+								</a>
+							</div>
+							<div>
+								<a href="/images/boxart/originals/luigismansion2hdoriginal.jpg" target="_blank">
+									<img src="/images/boxart/originals/luigismansion2hdoriginal.jpg" alt="Luigi's Mansion 2 HD Original Boxart" />
+								</a>
+							</div>
+							<div>
+								<a href="/images/boxart/originals/luigismansiondarkmoonoriginal.jpg" target="_blank">
+									<img src="/images/boxart/originals/luigismansiondarkmoonoriginal.jpg" alt="Luigi's Mansion: Dark Moon Original Boxart" />
+								</a>
+							</div>
+						</div>
+						<button class="carousel-btn prev" data-carousel-prev aria-label="Previous slide"><i class="fa-solid fa-caret-left"></i></button>
+						<button class="carousel-btn next" data-carousel-next aria-label="Next slide"><i class="fa-solid fa-caret-right"></i></button>
+						<div class="carousel-dots" data-carousel-dots></div>
+					</div>
+					<div class="cart-label">
+						<h3>Luigi's Mansion: Dark Moon</h3>
+						<p>Here is my custom box art for Luigi's Mansion 2! I found the official Switch cover a bit too cluttered, so I took it upon myself to redesign it. More importantly, I wanted to honor the game's true identity. Originally titled Luigi's Mansion: Dark Moon only in North America, it was known as Luigi's Mansion 2 everywhere else. It deserves to be called by its original, global name, so I replicated the artwork from scratch to restore that classic look.</p>
+					</div>
+				</div>
+				<div class="cart-card two">
+					<div class="carousel" data-carousel>
+						<div class="carousel-track" data-carousel-track>
+							<div>
+								<a href="/images/boxart/princesspeachshowtime.jpg" target="_blank">
+									<img src="/images/boxart/princesspeachshowtime.jpg" alt="Princess Peach Showtime Custom Boxart" />
+								</a>
+							</div>
+							<div>
+								<a href="/images/boxart/originals/princesspeachshowtimeoriginal.jpg" target="_blank">
+									<img src="/images/boxart/originals/princesspeachshowtimeoriginal.jpg" alt="Princess Peach Showtime Original Boxart" />
+								</a>
+							</div>
+						</div>
+						<button class="carousel-btn prev" data-carousel-prev aria-label="Previous slide"><i class="fa-solid fa-caret-left"></i></button>
+						<button class="carousel-btn next" data-carousel-next aria-label="Next slide"><i class="fa-solid fa-caret-right"></i></button>
+						<div class="carousel-dots" data-carousel-dots></div>
+					</div>
+					<div class="cart-label">
+						<h3>Princess Peach Showtime!</h3>
+						<p>This is my custom box art for Princess Peach: Showtime! While I love Nintendo's concept of showcasing Peach's various transformations, I wanted to highlight her classic, everyday smile on the cover. Using official promotional art as a reference, I recreated both the front and back covers from scratch to capture that iconic look.</p>
+					</div>
+				</div>
+				<div class="cart-card three">
+					<div class="carousel" data-carousel>
+						<div class="carousel-track" data-carousel-track>
+							<div>
+								<a href="/images/boxart/supermariogalaxygalaxy2.jpg" target="_blank">
+									<img src="/images/boxart/supermariogalaxygalaxy2.jpg" alt="Super Mario Galaxy Custom Boxart" />
+								</a>
+							</div>
+							<div>
+								<a href="/images/boxart/originals/supermariogalaxy12(bpdpa).jpg" target="_blank">
+									<img src="/images/boxart/originals/supermariogalaxy12(bpdpa).jpg" alt="Super Mario Galaxy 1 + 2 Original Switch Boxart" />
+								</a>
+							</div>
+							<div>
+								<a href="/images/boxart/originals/supermariogalaxy(rmge01).png" target="_blank">
+									<img src="/images/boxart/originals/supermariogalaxy(rmge01).png" alt="Super Mario Galaxy Original Boxart" />
+								</a>
+							</div>
+							<div>
+								<a href="/images/boxart/originals/supermariogalaxy2(sb4e01).png" target="_blank">
+									<img src="/images/boxart/originals/supermariogalaxy2(sb4e01).png" alt="Super Mario Galaxy 2 Original Boxart" />
+								</a>
+							</div>
+						</div>
+						<button class="carousel-btn prev" data-carousel-prev aria-label="Previous slide"><i class="fa-solid fa-caret-left"></i></button>
+						<button class="carousel-btn next" data-carousel-next aria-label="Next slide"><i class="fa-solid fa-caret-right"></i></button>
+						<div class="carousel-dots" data-carousel-dots></div>
+					</div>
+					<div class="cart-label">
+						<h3>Super Mario Galaxy 1 + 2</h3>
+						<p>When Nintendo re-released Super Mario Galaxy and Super Mario Galaxy 2 on the Nintendo Switch, the boxart felt a little bit lacking in some creativity like it was just put together last minute and they just used generic "+" signs to show that there was more than one game included in the cartridge. I opted to remake the boxart by focusing on the look of the first game and adding a cool looking page curl to show that Super Mario Galaxy 2 was included. The back side of the boxart was especially fun to make since I wanted to included elements where it showcased both games and make it still have the design of the Wii game cartridges.</p>
+					</div>
+				</div>
+			</div>
+			<div class="shelf">
+				<div class="cart-card four">
+					<div class="carousel" data-carousel>
+						<div class="carousel-track" data-carousel-track>
+							<div>
+								<a href="/images/boxart/supermariorpg3.jpg" target="_blank">
+									<img src="/images/boxart/supermariorpg3.jpg" alt="Super Mario RPG Custom Boxart" />
+								</a>
+							</div>
+							<div>
+								<a href="/images/boxart/originals/supermariorpg-switch(a8lua).jpg" target="_blank">
+									<img src="/images/boxart/originals/supermariorpg-switch(a8lua).jpg" alt="Super Mario RPG Original Switch Boxart" />
+								</a>
+							</div>
+							<div>
+								<a href="/images/boxart/originals/super_mario_rpg_box.png" target="_blank">
+									<img src="/images/boxart/originals/super_mario_rpg_box.png" alt="Super Mario RPG Original SNES Boxart 1" />
+								</a>
+							</div>
+							<div>
+								<a href="/images/boxart/originals/smrpgbackamerica.jpg" target="_blank">
+									<img src="/images/boxart/originals/smrpgbackamerica.jpg" alt="Super Mario RPG Original SNES Boxart 2" />
+								</a>
+							</div>
+						</div>
+						<button class="carousel-btn prev" data-carousel-prev aria-label="Previous slide"><i class="fa-solid fa-caret-left"></i></button>
+						<button class="carousel-btn next" data-carousel-next aria-label="Next slide"><i class="fa-solid fa-caret-right"></i></button>
+						<div class="carousel-dots" data-carousel-dots></div>
+					</div>
+					<div class="cart-label">
+						<h3>Super Mario RPG</h3>
+						<p>I remember when I first started playing this as a Virtual Console game I bought from the Wii Shop Channel years ago. I never got all the way through it since I had lost my progress when my Wii gave up the ghost and never went back to try again... yet. When I found out Nintendo was going to remaster this game and re-release it on the Switch, I was really excited! The boxart, on the other hand... had a lot more that could've been done to make it more appealing. I took inspiration from the original SNES boxart and made a much better version that would definitely catch my eye at first glance.</p>
+					</div>
+				</div>
+				<div class="cart-card five">
+					<div class="carousel" data-carousel>
+						<div class="carousel-track" data-carousel-track>
+							<div>
+								<a href="/images/boxart/mariokartworldwiistyle2.jpg" target="_blank">
+									<img src="/images/boxart/mariokartworldwiistyle2.jpg" alt="Mario Kart World Custom Boxart" />
+								</a>
+							</div>
+							<div>
+								<a href="/images/boxart/originals/rmce01.png" target="_blank">
+									<img src="/images/boxart/originals/rmce01.png" alt="Mario Kart Wii Original Boxart" />
+								</a>
+							</div>
+							<div>
+								<a href="/images/boxart/originals/mario_kart_world_box_na.png" target="_blank">
+									<img src="/images/boxart/originals/mario_kart_world_box_na.png" alt="Mario Kart World Original Boxart" />
+								</a>
+							</div>
+						</div>
+						<button class="carousel-btn prev" data-carousel-prev aria-label="Previous slide"><i class="fa-solid fa-caret-left"></i></button>
+						<button class="carousel-btn next" data-carousel-next aria-label="Next slide"><i class="fa-solid fa-caret-right"></i></button>
+						<div class="carousel-dots" data-carousel-dots></div>
+					</div>
+					<div class="cart-label">
+						<h3>Mario Kart World</h3>
+						<p>While I still really like Mario Kart World's design, I wanted to give it a Wii makeover that gave it's boxart the Mario Kart Wii look since I think Mario Kart Wii is the best Mario Kart game ever made (but I know that's just my opinion. Lol.)</p>
+					</div>
+				</div>
+			</div>
 		</div>
 
 		<div class="project-card">
@@ -957,15 +1309,15 @@
 		</div>
 
 		<!--<div class="project-card">
-			<span class="tag">LOGO DESIGN</span>
-			<h2>Homestead Structures: Custom Post Frame Construction</h2>
-			<p>My father's business partner, Jeff Hammons, asked me to design a new logo and ad for his business. The all-blue version was the final design.</p>
-			<div class="img-flex two">
-				<img src="/images/jeffhammons/big_nickle_ad_3_1920x1080.jpg" title="Homestead Structures new ad example" alt="Homestead Structures new ad example">
-				<img src="/images/jeffhammons/homestead_structures_new_logo_1920x1080.jpg" title="Homestead Structures first logo draft" alt="Homestead Structures first logo draft">
-				<img src="/images/jeffhammons/homestead_structures_logo_3_variation_blue_font_2_smaller_1920x1080.jpg" title="Homestead Structures final logo" alt="Homestead Structures final logo">
-			</div>
-		</div>-->
+		<span class="tag">LOGO DESIGN</span>
+		<h2>Homestead Structures: Custom Post Frame Construction</h2>
+		<p>My father's business partner, Jeff Hammons, asked me to design a new logo and ad for his business. The all-blue version was the final design.</p>
+		<div class="img-flex two">
+			<img src="/images/jeffhammons/big_nickle_ad_3_1920x1080.jpg" title="Homestead Structures new ad example" alt="Homestead Structures new ad example">
+			<img src="/images/jeffhammons/homestead_structures_new_logo_1920x1080.jpg" title="Homestead Structures first logo draft" alt="Homestead Structures first logo draft">
+			<img src="/images/jeffhammons/homestead_structures_logo_3_variation_blue_font_2_smaller_1920x1080.jpg" title="Homestead Structures final logo" alt="Homestead Structures final logo">
+		</div>
+	</div>-->
 
 		<div class="project-card">
 			<span class="tag">CLASS PROJECT</span>
@@ -976,9 +1328,18 @@
 					<img src="/images/graphicdesignprojects/original_billboard.jpg" alt="Original billboard, before redesign">
 				</a>
 				<a href="/images/graphicdesignprojects/billboard_redesign_3rd_version.jpg" title="Redesigned Billboard, Final Version" target="_blank">
-				   <img src="/images/graphicdesignprojects/billboard_redesign_3rd_version.jpg" alt="Redesigned billboard, final version">
+					<img src="/images/graphicdesignprojects/billboard_redesign_3rd_version.jpg" alt="Redesigned billboard, final version">
 				</a>
 			</div>
+		</div>
+
+		<div class="project-card">
+			<span class="tag">CLASS PROJECT</span>
+			<h2>Digital &amp; Social Media Advertising — Final</h2>
+			<p>My final project for my Advertising class: <span style="font-weight: bold;">Building a website for a fake or real business we chose.</span></p>
+			<a class="link" href="/advertising_website_final/index.html">View the site <i class="fa-solid fa-arrow-right fa-wag"></i></a>
+			&nbsp;·&nbsp;
+			<a class="link" href="https://jacobfuller7.blogspot.com/">Read my class blog <i class="fa-solid fa-arrow-right fa-wag"></i></a>
 		</div>
 	</section>
 
@@ -988,6 +1349,7 @@
 
 	<footer>Copyright © Jacob Fuller 2026</footer>
 
+	<script src="/js/carousel.js"></script>
 	<script src="/js/scrollTop.js"></script>
 	<script>
 		if ('serviceWorker' in navigator)
